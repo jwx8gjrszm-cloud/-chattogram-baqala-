@@ -93,6 +93,10 @@
   .item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:2px}
   .item b{font-size:1.05rem;line-height:1.3}
   .item small{color:var(--muted);font-size:.88rem}
+  .item .price{color:var(--green);font-weight:700;font-size:1.02rem;margin-top:2px}
+  @media (prefers-color-scheme:dark){.item .price{color:#4cc79a}}
+  .list .total{display:flex;justify-content:space-between;gap:10px;padding:12px 2px 2px;font-weight:700;font-size:1.08rem}
+  .list .total-note{margin:2px 0 0;color:var(--muted);font-size:.88rem}
   .item button{margin-top:10px;border:0;border-radius:10px;background:var(--chip);color:var(--ink);font-weight:600;padding:8px}
   .item button.added{background:var(--green);color:#fff}
   .empty{color:var(--muted);padding:18px 4px}
@@ -219,7 +223,7 @@
 
   <section id="list" aria-labelledby="list-h">
     <h3 class="sec" id="list-h">বাজারের লিস্ট বানান</h3>
-    <p class="sub">জিনিসে চাপ দিয়ে লিস্টে যোগ করুন, তারপর লিস্টটা WhatsApp-এ দোকানে পাঠিয়ে দিন বা কপি করে রাখুন।</p>
+    <p class="sub">জিনিসে চাপ দিয়ে লিস্টে যোগ করুন, তারপর লিস্টটা WhatsApp-এ দোকানে পাঠিয়ে দিন বা কপি করে রাখুন। সব দাম রিয়ালে; চাল-ডাল-আটা কেজি হিসেবে, হলুদ-মরিচ-ধনিয়া-জিরা পাউডার।</p>
 
     <div class="tools">
       <label class="search">
@@ -238,6 +242,8 @@
         <p class="hint">পরিমাণ বাড়াতে-কমাতে + / − চাপুন।</p>
         <ul id="myList"></ul>
         <p class="none" id="none">এখনো কিছু যোগ হয়নি। বাঁ দিক থেকে জিনিস বাছুন।</p>
+        <div class="total" id="totalRow" hidden><span>আনুমানিক মোট</span><span id="totalVal"></span></div>
+        <p class="total-note" id="totalNote" hidden>দাম ছাড়া জিনিসের দাম দোকানে জেনে নিন।</p>
         <button class="wa-send" id="waBtn" disabled>WhatsApp-এ লিস্ট পাঠান</button>
         <button class="copy" id="copyBtn" disabled>লিস্ট কপি করুন</button>
         <p class="copied" id="copied" role="status"></p>
@@ -270,18 +276,44 @@
 
 <script>
 var CATS = ["সব","চাল-ডাল","মসলা ও তেল","চা-নাস্তা","পানীয়","ঘরের জিনিস"];
+// [নাম, বিভাগ, দামের লেখা, দাম (রিয়াল) — মোট হিসাবের জন্য, না থাকলে null]
 var ITEMS = [
-  ["চাল","চাল-ডাল"],["মসুর ডাল","চাল-ডাল"],["ছোলা","চাল-ডাল"],["আটা","চাল-ডাল"],
-  ["ময়দা","চাল-ডাল"],["চিনি","চাল-ডাল"],["লবণ","চাল-ডাল"],["সুজি","চাল-ডাল"],
-  ["সরিষার তেল","মসলা ও তেল"],["সয়াবিন তেল","মসলা ও তেল"],["ঘি","মসলা ও তেল"],
-  ["হলুদ গুঁড়া","মসলা ও তেল"],["মরিচ গুঁড়া","মসলা ও তেল"],["ধনিয়া গুঁড়া","মসলা ও তেল"],
-  ["জিরা","মসলা ও তেল"],["গরম মসলা","মসলা ও তেল"],["আদা-রসুন বাটা","মসলা ও তেল"],
-  ["চা পাতা","চা-নাস্তা"],["বিস্কুট","চা-নাস্তা"],["মুড়ি","চা-নাস্তা"],["চানাচুর","চা-নাস্তা"],
-  ["আচার","চা-নাস্তা"],["নুডলস","চা-নাস্তা"],["খেজুর","চা-নাস্তা"],["বাদাম","চা-নাস্তা"],
-  ["পানি","পানীয়"],["কোমল পানীয়","পানীয়"],["জুস","পানীয়"],["দুধ","পানীয়"],["লাবান","পানীয়"],
-  ["সাবান","ঘরের জিনিস"],["শ্যাম্পু","ঘরের জিনিস"],["টুথপেস্ট","ঘরের জিনিস"],
-  ["ডিটারজেন্ট","ঘরের জিনিস"],["টিস্যু","ঘরের জিনিস"],["ডিম","ঘরের জিনিস"]
+  ["চাল (কেজি)","চাল-ডাল",null,null],
+  ["মসুর ডাল (কেজি)","চাল-ডাল","কেজি ৭ রিয়াল",7],
+  ["ছোলা (কেজি)","চাল-ডাল","কেজি ৭ রিয়াল",7],
+  ["আটা (কেজি)","চাল-ডাল","কেজি ১৫ রিয়াল",15],
+  ["ময়দা (কেজি)","চাল-ডাল","কেজি ৭ রিয়াল",7],
+  ["চিনি (কেজি)","চাল-ডাল","কেজি ৫ রিয়াল",5],
+  ["লবণ","চাল-ডাল","সাইজ অনুযায়ী ২ / ৩ / ৫ রিয়াল",null],
+  ["সুজি","চাল-ডাল",null,null],
+  ["সরিষার তেল ১ লিটার","মসলা ও তেল","১৮ রিয়াল",18],
+  ["সরিষার তেল ৪০০ মিলি","মসলা ও তেল","১০ রিয়াল",10],
+  ["সরিষার তেল ২০০ মিলি","মসলা ও তেল","৫ রিয়াল",5],
+  ["সয়াবিন তেল","মসলা ও তেল",null,null],
+  ["ঘি (বড়)","মসলা ও তেল","১৮ রিয়াল",18],
+  ["ঘি (ছোট)","মসলা ও তেল","১০ রিয়াল",10],
+  ["হলুদ গুঁড়া (পাউডার)","মসলা ও তেল","৬ রিয়াল",6],
+  ["মরিচ গুঁড়া (পাউডার)","মসলা ও তেল","৬ রিয়াল",6],
+  ["ধনিয়া গুঁড়া (পাউডার)","মসলা ও তেল","৬ রিয়াল",6],
+  ["জিরা গুঁড়া (পাউডার)","মসলা ও তেল","৭ রিয়াল",7],
+  ["গরম মসলা গুঁড়া (পাউডার)","মসলা ও তেল","১০ রিয়াল",10],
+  ["আদা-রসুন বাটা","মসলা ও তেল",null,null],
+  ["চা পাতা","চা-নাস্তা","৮ রিয়াল",8],
+  ["বিস্কুট","চা-নাস্তা","১ রিয়াল",1],
+  ["মুড়ি ৫০০ গ্রাম","চা-নাস্তা","৯ রিয়াল",9],
+  ["মুড়ি ২৫০ গ্রাম","চা-নাস্তা","৫ রিয়াল",5],
+  ["চানাচুর","চা-নাস্তা","৫ রিয়াল",5],
+  ["আচার","চা-নাস্তা",null,null],
+  ["নুডলস","চা-নাস্তা",null,null],["খেজুর","চা-নাস্তা",null,null],["বাদাম","চা-নাস্তা",null,null],
+  ["পানি","পানীয়",null,null],["কোমল পানীয়","পানীয়",null,null],["জুস","পানীয়",null,null],
+  ["দুধ","পানীয়",null,null],["লাবান","পানীয়",null,null],
+  ["সাবান","ঘরের জিনিস",null,null],["শ্যাম্পু","ঘরের জিনিস",null,null],
+  ["টুথপেস্ট","ঘরের জিনিস",null,null],["ডিটারজেন্ট","ঘরের জিনিস",null,null],
+  ["টিস্যু","ঘরের জিনিস",null,null],["ডিম","ঘরের জিনিস",null,null]
 ];
+var PRICE = {};
+ITEMS.forEach(function(it){ PRICE[it[0]] = it[3]; });
+function bn(n){ return String(n).replace(/[0-9]/g, function(d){ return "০১২৩৪৫৬৭৮৯"[d]; }); }
 var activeCat = "সব", query = "", picked = {}; // name -> qty
 
 var filtersEl = document.getElementById("filters");
@@ -317,6 +349,10 @@ function renderItems(){
     card.innerHTML = "<b></b><small></small>";
     card.querySelector("b").textContent = name;
     card.querySelector("small").textContent = cat;
+    if (it[2]) {
+      var pr = document.createElement("span"); pr.className = "price";
+      pr.textContent = it[2]; card.appendChild(pr);
+    }
     var btn = document.createElement("button");
     btn.type = "button";
     btn.textContent = inList ? "✓ লিস্টে আছে" : "+ লিস্টে যোগ করুন";
@@ -342,7 +378,7 @@ function renderList(){
     var q = document.createElement("span"); q.className = "qty";
     var minus = document.createElement("button"); minus.type = "button"; minus.textContent = "−";
     minus.setAttribute("aria-label", name + " কমান");
-    var num = document.createElement("b"); num.textContent = picked[name];
+    var num = document.createElement("b"); num.textContent = bn(picked[name]);
     var plus = document.createElement("button"); plus.type = "button"; plus.textContent = "+";
     plus.setAttribute("aria-label", name + " বাড়ান");
     minus.addEventListener("click", function(){
@@ -355,14 +391,28 @@ function renderList(){
     ul.appendChild(li);
   });
   document.getElementById("none").hidden = names.length !== 0;
-  document.getElementById("count").textContent = names.length ? "(" + names.length + "টি)" : "";
+  document.getElementById("count").textContent = names.length ? "(" + bn(names.length) + "টি)" : "";
+  var total = 0, hasUnpriced = false;
+  names.forEach(function(n){
+    if (PRICE[n] == null) hasUnpriced = true; else total += PRICE[n] * picked[n];
+  });
+  document.getElementById("totalRow").hidden = names.length === 0;
+  document.getElementById("totalVal").textContent = bn(total) + " রিয়াল";
+  document.getElementById("totalNote").hidden = !hasUnpriced;
   document.getElementById("copyBtn").disabled = names.length === 0;
   document.getElementById("waBtn").disabled = names.length === 0;
 }
 
 function listText(){
   var lines = ["আসসালামু আলাইকুম, চট্টগ্রাম স্টোর — আমার বাজারের লিস্ট:"];
-  Object.keys(picked).forEach(function(n){ lines.push("• " + n + " × " + picked[n]); });
+  var total = 0, hasUnpriced = false;
+  Object.keys(picked).forEach(function(n){
+    var line = "• " + n + " × " + bn(picked[n]);
+    if (PRICE[n] == null) hasUnpriced = true;
+    else { total += PRICE[n] * picked[n]; line += " — " + bn(PRICE[n] * picked[n]) + " রিয়াল"; }
+    lines.push(line);
+  });
+  lines.push("আনুমানিক মোট: " + bn(total) + " রিয়াল" + (hasUnpriced ? " (দাম ছাড়া জিনিস বাদে)" : ""));
   return lines.join("\n");
 }
 
