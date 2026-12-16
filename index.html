@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:,">
 <title>চট্টগ্রাম স্টোর — খামিস মুশাইত, আবহা</title>
-<meta name="description" content="চট্টগ্রাম স্টোর, খামিস মুশাইত (আবহা) — চাল, ডাল, মসলা, তেল, চা-নাস্তা আর প্রতিদিনের দরকারি সব জিনিস এক দোকানেই।">
+<meta name="description" content="চট্টগ্রাম স্টোর, খামিস মুশাইত (আবহা) — চাল, ডাল, মসলা, তেল, চা-নাস্তা আর প্রতিদিনের দরকারি সব জিনিস এক দোকানেই। কল/WhatsApp: 058 067 3185">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Cairo:wght@600;800&display=swap" rel="stylesheet">
@@ -38,6 +38,7 @@
   .sign .en{font-size:.95rem;letter-spacing:.28em;text-transform:uppercase;opacity:.92}
   .sign .where{margin-left:auto;text-align:right;font-size:1.05rem;line-height:1.4}
   .sign .where b{color:var(--yellow)}
+  .sign .phone{display:inline-block;margin-top:8px;background:var(--yellow);color:#14231a;text-decoration:none;font-weight:700;font-size:1.15rem;padding:8px 16px;border-radius:999px;letter-spacing:.04em}
   @media(max-width:640px){.sign .where{margin-left:0;text-align:left}}
 
   .hero{display:grid;grid-template-columns:1.05fr .95fr;gap:26px;align-items:center;padding:30px 0 8px}
@@ -54,6 +55,7 @@
   .cta{display:flex;flex-wrap:wrap;gap:10px}
   .cta a{display:inline-flex;align-items:center;min-height:48px;padding:10px 20px;border-radius:999px;text-decoration:none;font-weight:600}
   .cta .primary{background:var(--red);color:#fff}
+  .cta .wa{background:#1faa55;color:#fff}
   .cta .ghost{background:var(--card);color:var(--ink);border:1.5px solid var(--line)}
 
   .strip{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 6px}
@@ -107,6 +109,8 @@
   .list .none{color:var(--muted);padding:6px 0 12px}
   .copy{width:100%;margin-top:14px;border:0;border-radius:12px;background:var(--red);color:#fff;font-weight:700;font-size:1.05rem;padding:12px}
   .copy:disabled{opacity:.45;cursor:default}
+  .wa-send{width:100%;margin-top:10px;border:0;border-radius:12px;background:#1faa55;color:#fff;font-weight:700;font-size:1.05rem;padding:12px}
+  .wa-send:disabled{opacity:.45;cursor:default}
   .copied{margin:10px 0 0;color:var(--green);font-weight:600;text-align:center;min-height:1.4em}
   @media (prefers-color-scheme:dark){.copied{color:#4cc79a}}
 
@@ -119,6 +123,12 @@
   .visit li{padding:8px 0;border-bottom:1px solid rgba(255,255,255,.22)}
   .visit li:last-child{border-bottom:0}
   .visit li b{color:var(--yellow)}
+  .visit .contact{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+  .visit .contact a{display:inline-flex;align-items:center;min-height:50px;padding:10px 20px;border-radius:999px;text-decoration:none;font-weight:700;font-size:1.08rem}
+  .visit .contact .call{background:var(--yellow);color:#14231a}
+  .visit .contact .wa{background:#1faa55;color:#fff}
+  footer a{color:var(--green);font-weight:700;text-decoration:none}
+  @media (prefers-color-scheme:dark){footer a{color:#4cc79a}}
 
   footer{padding:22px 0 34px;color:var(--muted);text-align:center;font-size:.98rem}
   footer .ar{font-family:"Cairo",sans-serif}
@@ -133,7 +143,8 @@
       <div class="ar" dir="rtl" lang="ar">بقالة تشيتاغونغ</div>
       <div class="en">Chattogram Store</div>
     </div>
-    <p class="where"><b>খামিস মুশাইত</b> · আবহা<br><span lang="ar">خميس مشيط، أبها</span><br>Khamis Mushait, Abha</p>
+    <p class="where"><b>খামিস মুশাইত</b> · আবহা<br><span lang="ar">خميس مشيط، أبها</span><br>Khamis Mushait, Abha<br>
+      <a class="phone" href="tel:+966580673185" dir="ltr">058 067 3185</a></p>
   </div>
 </header>
 
@@ -145,7 +156,8 @@
       <p>চাল-ডাল, মসলা, সরিষার তেল, চা আর নাস্তা থেকে শুরু করে ঘরের প্রতিদিনের দরকারি জিনিস — খামিস মুশাইতে বাংলাদেশি ভাইদের নিজের দোকান চট্টগ্রাম স্টোর।</p>
       <div class="cta">
         <a class="primary" href="#list">বাজারের লিস্ট বানান</a>
-        <a class="ghost" href="#visit">দোকান কোথায়?</a>
+        <a class="wa" href="https://wa.me/966580673185" target="_blank" rel="noopener">WhatsApp করুন</a>
+        <a class="ghost" href="tel:+966580673185">কল করুন <span dir="ltr">058 067 3185</span></a>
       </div>
       <div class="strip" aria-label="দোকানে যা পাবেন">
         <span>চাল · ডাল · আটা</span><span>মসলা</span><span>সরিষার তেল</span>
@@ -207,7 +219,7 @@
 
   <section id="list" aria-labelledby="list-h">
     <h3 class="sec" id="list-h">বাজারের লিস্ট বানান</h3>
-    <p class="sub">জিনিসে চাপ দিয়ে লিস্টে যোগ করুন, তারপর লিস্টটা কপি করে দোকানে আসার আগে মিলিয়ে নিন।</p>
+    <p class="sub">জিনিসে চাপ দিয়ে লিস্টে যোগ করুন, তারপর লিস্টটা WhatsApp-এ দোকানে পাঠিয়ে দিন বা কপি করে রাখুন।</p>
 
     <div class="tools">
       <label class="search">
@@ -226,6 +238,7 @@
         <p class="hint">পরিমাণ বাড়াতে-কমাতে + / − চাপুন।</p>
         <ul id="myList"></ul>
         <p class="none" id="none">এখনো কিছু যোগ হয়নি। বাঁ দিক থেকে জিনিস বাছুন।</p>
+        <button class="wa-send" id="waBtn" disabled>WhatsApp-এ লিস্ট পাঠান</button>
         <button class="copy" id="copyBtn" disabled>লিস্ট কপি করুন</button>
         <p class="copied" id="copied" role="status"></p>
       </aside>
@@ -237,6 +250,10 @@
       <h3 id="visit-h">দোকানে আসুন</h3>
       <p class="ar" dir="rtl" lang="ar">أهلاً وسهلاً بكم في بقالة تشيتاغونغ</p>
       <p>খামিস মুশাইত, আবহা — সৌদি আরব।<br>Khamis Mushait, Abha, Saudi Arabia.</p>
+      <div class="contact">
+        <a class="call" href="tel:+966580673185">কল করুন&nbsp;<span dir="ltr">058 067 3185</span></a>
+        <a class="wa" href="https://wa.me/966580673185" target="_blank" rel="noopener">WhatsApp করুন</a>
+      </div>
     </div>
     <ul>
       <li><b>বাংলা</b> — নিজের ভাষায় কথা বলুন, নিজের মতো করে বাজার করুন।</li>
@@ -248,7 +265,7 @@
 </main>
 
 <footer>
-  চট্টগ্রাম স্টোর · খামিস মুশাইত, আবহা · <span class="ar" lang="ar">بقالة تشيتاغونغ — خميس مشيط</span>
+  চট্টগ্রাম স্টোর · খামিস মুশাইত, আবহা · <a href="tel:+966580673185" dir="ltr">058 067 3185</a> · <span class="ar" lang="ar">بقالة تشيتاغونغ — خميس مشيط</span>
 </footer>
 
 <script>
@@ -340,12 +357,21 @@ function renderList(){
   document.getElementById("none").hidden = names.length !== 0;
   document.getElementById("count").textContent = names.length ? "(" + names.length + "টি)" : "";
   document.getElementById("copyBtn").disabled = names.length === 0;
+  document.getElementById("waBtn").disabled = names.length === 0;
 }
 
-document.getElementById("copyBtn").addEventListener("click", function(){
-  var lines = ["চট্টগ্রাম স্টোর — বাজারের লিস্ট"];
+function listText(){
+  var lines = ["আসসালামু আলাইকুম, চট্টগ্রাম স্টোর — আমার বাজারের লিস্ট:"];
   Object.keys(picked).forEach(function(n){ lines.push("• " + n + " × " + picked[n]); });
-  var text = lines.join("\n");
+  return lines.join("\n");
+}
+
+document.getElementById("waBtn").addEventListener("click", function(){
+  window.open("https://wa.me/966580673185?text=" + encodeURIComponent(listText()), "_blank");
+});
+
+document.getElementById("copyBtn").addEventListener("click", function(){
+  var text = listText();
   var done = function(){
     var el = document.getElementById("copied");
     el.textContent = "✓ লিস্ট কপি হয়েছে";
